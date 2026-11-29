@@ -3,4 +3,4 @@ bin/
 .classpath
 .project
 *.log
-*.class
+*.classtarget/
