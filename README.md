@@ -29,13 +29,13 @@
 
 | Module | Description |
 |--------|-------------|
-| 👨‍🎓 **Étudiants** | Ajout, suppression, consultation des étudiants inscrits |
-| 👨‍🏫 **Enseignants** | Gestion du corps enseignant (permanent / vacataire) |
-| 📚 **Cours** | Création de cours avec code, capacité et enseignant responsable |
-| 👥 **Groupes** | Groupes de type CM, TD ou TP avec inscription des étudiants |
-| 🗓️ **Planning** | Planification des séances avec détection automatique des conflits (salle, enseignant, groupe) |
-| ✏️ **Notes** | Saisie de notes coefficientées, calcul de moyennes, génération de relevés |
-| 📄 **Export PDF** | Export des listes (étudiants, enseignants, cours, groupes, séances) et relevés de notes |
+|  **Étudiants** | Ajout, suppression, consultation des étudiants inscrits |
+|  **Enseignants** | Gestion du corps enseignant (permanent / vacataire) |
+|  **Cours** | Création de cours avec code, capacité et enseignant responsable |
+|  **Groupes** | Groupes de type CM, TD ou TP avec inscription des étudiants |
+|  **Planning** | Planification des séances avec détection automatique des conflits (salle, enseignant, groupe) |
+|  **Notes** | Saisie de notes coefficientées, calcul de moyennes, génération de relevés |
+|  **Export PDF** | Export des listes (étudiants, enseignants, cours, groupes, séances) et relevés de notes |
 
 ---
 
