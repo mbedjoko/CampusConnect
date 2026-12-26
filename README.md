@@ -92,6 +92,17 @@ Personne
    ui.CampusConnectConsole
    ```
 
+### Avec Maven (recommandé)
+
+JavaFX est téléchargé automatiquement, sans installer de SDK :
+
+```bash
+mvn javafx:run              # lance l'interface JavaFX
+mvn compile exec:java       # démo console du module core (TestActeurs)
+```
+
+Prérequis : JDK 17+ et Maven 3.8+.
+
 ### En ligne de commande (avec JavaFX SDK)
 
 ```bash
