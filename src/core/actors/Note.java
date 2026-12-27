@@ -1,6 +1,7 @@
 package core.actors;
 
 import core.exceptions.NoteInvalideException;
+import core.validation.ValidationUtils;
 
     /**
      * represente une evaluation obtenue par un etudiant
@@ -25,12 +26,10 @@ public class Note {
      * 
      * @param valeur la note obtenue 
      * @param coefficient  le poids de la note
-     * @throws NoteInvalideException si la valeur est &lt; a 0 ou &gt; a 20
+     * @throws NoteInvalideException si la valeur est &lt; a 0 ou &gt; a 20, ou si le coefficient n'est pas strictement positif
      */
 public Note(double valeur, double coefficient) throws NoteInvalideException {
-        if (valeur < 0 || valeur > 20) {
-            throw new NoteInvalideException("Erreur de saisie : La note (" + valeur + ") doit etre comprise entre 0 et 20");
-        }
+        ValidationUtils.validerNoteEtCoefficient(valeur, coefficient);
         this.valeur = valeur;
         this.coefficient = coefficient;
     }
