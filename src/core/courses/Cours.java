@@ -2,7 +2,9 @@ package core.courses;
 
 import core.actors.Enseignant;
 import core.actors.Etudiant;
+import core.actors.Inscription;
 import core.exceptions.CapaciteDepasseeException;
+import core.exceptions.MoyenneIndisponibleException;
 import core.exceptions.NoteInvalideException;
 import core.group.Groupe;
 
@@ -140,7 +142,8 @@ public class Cours {
             System.out.println("║  Aucun étudiant inscrit.");
         } else {
             for (Etudiant e : etudiants) {
-                double moy = calculerMoyenne(e);
+                double moy = moyenneDepuisInscriptions(e);
+                if (moy < 0) moy = calculerMoyenne(e);
                 System.out.printf("║  %-24s [%s]  →  %s%n",
                     e.getNom() + " " + e.getPrenom(),
                     e.getMatricule(),
@@ -148,6 +151,23 @@ public class Cours {
             }
         }
         System.out.println("╚════════════════════════════════════════════════════╝");
+    }
+
+    /**
+     * Moyenne ponderee issue des inscriptions de l'etudiant a un groupe de ce cours.
+     *
+     * @return la moyenne, ou -1 si aucune note n'est disponible
+     */
+    private double moyenneDepuisInscriptions(Etudiant etudiant) {
+        for (Inscription ins : etudiant.getInscriptions()) {
+            if (ins.getGroupe() == null || ins.getGroupe().getCours() != this) continue;
+            try {
+                return ins.calculerMoyenne();
+            } catch (MoyenneIndisponibleException ex) {
+                return -1.0;
+            }
+        }
+        return -1.0;
     }
 
     public String     getCode()           { return code;                }
